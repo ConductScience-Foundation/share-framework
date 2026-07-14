@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "share-framework"
-version = "0.1.0"
+version = "0.2.0"
 description = "SHARE Framework: A universal metric for scientific data sharing quality"
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -22,8 +22,14 @@ classifiers = [
     "Topic :: Scientific/Engineering",
 ]
 
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
 [project.urls]
 Homepage = "https://github.com/ConductScience-Foundation/share-framework"
 Documentation = "https://github.com/ConductScience-Foundation/share-framework#readme"
 Repository = "https://github.com/ConductScience-Foundation/share-framework"
 Issues = "https://github.com/ConductScience-Foundation/share-framework/issues"
+
+[tool.setuptools.package-data]
+share = ["contracts/*.json"]

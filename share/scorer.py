@@ -1,6 +1,6 @@
-"""SHARE Score Engine — computes 5-bucket SHARE scores for any dataset.
+"""SHARE Score Engine — computes versioned five-bucket SHARE scores.
 
-Scoring formula:
+Legacy prototype scoring formula (the no-argument compatibility path):
   S (Stewardship):   5 signals x 4 pts = 20 max
   H (Harmonization): 5 signals x 4 pts = 20 max
   A (Access):        value-weighted     = 20 max
@@ -11,8 +11,16 @@ Scoring formula:
 
 import math
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
+from .rubrics import (
+    BETA_RUBRIC_VERSION,
+    LEGACY_RUBRIC_VERSION,
+    RubricDefinition,
+    RubricMetadata,
+    available_rubrics,
+    load_beta_rubric,
+)
 from .signals import (
     ACCESS_SIGNALS,
     ACCESS_WEIGHTS,
@@ -21,11 +29,25 @@ from .signals import (
     STEWARDSHIP_SIGNALS,
     SignalMapping,
 )
+from .version import __version__
+
+
+_OUTCOME_ALIASES: Dict[str, Tuple[str, ...]] = {
+    "views": ("views", "view_count"),
+    "downloads": ("downloads", "download_count"),
+    "citations": ("citations", "citation_count"),
+    "derivatives": ("derivatives", "derivative_count", "derived_count"),
+    "mentions": ("mentions", "mention_count"),
+}
 
 
 @dataclass
 class SHAREResult:
-    """Result of scoring a single dataset."""
+    """Legacy prototype result for scoring a single dataset.
+
+    Its representation and ``as_dict()`` output remain unchanged for 0.1.0
+    compatibility. Version labels are exposed as properties.
+    """
 
     S: float  # Stewardship (0-20)
     H: float  # Harmonization (0-20)
@@ -51,34 +73,150 @@ class SHAREResult:
         """Deposit-time score (excludes outcome-based Reuse bucket)."""
         return self.S + self.H + self.A + self.E
 
+    @property
+    def package_version(self) -> str:
+        return __version__
+
+    @property
+    def rubric_version(self) -> str:
+        return LEGACY_RUBRIC_VERSION
+
+    @property
+    def rubric_status(self) -> str:
+        return "legacy_prototype"
+
+
+@dataclass
+class VersionedSHAREResult(SHAREResult):
+    """A score with the full provenance of an explicit rubric contract."""
+
+    metadata: RubricMetadata
+    signal_states: Dict[str, Optional[bool]]
+    reported_unscored: Dict[str, Any]
+
+    def __repr__(self) -> str:
+        return (
+            f"VersionedSHAREResult(rubric={self.rubric_version!r}, "
+            f"status={self.rubric_status!r}, S={self.S}, H={self.H}, "
+            f"A={self.A}, R={self.R}, E={self.E}, total={self.total})"
+        )
+
+    def as_dict(self) -> Dict[str, Any]:
+        return {
+            "S": self.S,
+            "H": self.H,
+            "A": self.A,
+            "R": self.R,
+            "E": self.E,
+            "total": self.total,
+            "metadata": self.metadata.as_dict(),
+            "signal_states": dict(self.signal_states),
+            "reported_unscored": dict(self.reported_unscored),
+        }
+
+    @property
+    def package_version(self) -> str:
+        return self.metadata.package_version
+
+    @property
+    def rubric_version(self) -> str:
+        return self.metadata.rubric_version
+
+    @property
+    def rubric_status(self) -> str:
+        return self.metadata.rubric_status
+
+    @property
+    def rubric_fingerprint(self) -> str:
+        """Semantic fingerprint of signal meanings and scoring rules."""
+        return self.metadata.semantic_contract_sha256
+
+    @property
+    def evaluation_signal_id_fingerprint(self) -> str:
+        """Historical evaluation fingerprint over signal IDs only."""
+        return self.metadata.evaluation_signal_id_sha256
+
+    @property
+    def deposit_time_score(self) -> float:
+        """All candidate signals are deposit-time, so this is the total."""
+        return self.total
+
+    @property
+    def non_reuse_score(self) -> float:
+        """Compatibility alias; Reusability is deposit-time in this rubric."""
+        return self.total
+
 
 class SHAREScorer:
     """Scores datasets using the SHARE Framework.
 
-    Can operate in two modes:
-    1. Flat dict mode (default): Pass a dict with standard signal keys
+    Can operate in three modes:
+    1. Legacy flat dict mode (default): Pass a dict with prototype signal keys
        (e.g., {"has_consent": True, "citation_count": 42})
-    2. Mapping mode: Provide a SignalMapping to translate repository-specific
+    2. Legacy mapping mode: Provide a SignalMapping to translate repository-specific
        metadata into SHARE signals.
+    3. Explicit SHARE 2.0 beta mode: Pass ``rubric="2.0.0-beta.1"`` and
+       already-measured canonical S1–E5 tri-state signal values.
     """
 
     # Log base for reuse scaling: 10,000 reuse events = 20 points
     REUSE_LOG_BASE = 10_000
 
-    def __init__(self, mapping: Optional[SignalMapping] = None):
+    def __init__(
+        self,
+        mapping: Optional[SignalMapping] = None,
+        *,
+        rubric: Optional[str] = None,
+    ):
+        selected_rubric = (
+            LEGACY_RUBRIC_VERSION if rubric is None else rubric
+        )
+        if selected_rubric not in available_rubrics():
+            choices = ", ".join(repr(value) for value in available_rubrics())
+            raise ValueError(
+                f"unsupported SHARE rubric {selected_rubric!r}; choose {choices}"
+            )
+        if selected_rubric == BETA_RUBRIC_VERSION and mapping is not None:
+            raise ValueError(
+                "SHARE 2.0 beta accepts measured canonical signal IDs; "
+                "repository-specific SignalMapping adapters are not supported"
+            )
         self.mapping = mapping
+        self.rubric = selected_rubric
+        self._rubric_definition: Optional[RubricDefinition] = (
+            load_beta_rubric()
+            if selected_rubric == BETA_RUBRIC_VERSION
+            else None
+        )
+
+    @property
+    def rubric_metadata(self) -> Dict[str, Any]:
+        """Describe the selected scorer without scoring a record."""
+        if self._rubric_definition is not None:
+            return self._rubric_definition.metadata.as_dict()
+        return {
+            "package_version": __version__,
+            "rubric_version": LEGACY_RUBRIC_VERSION,
+            "rubric_status": "legacy_prototype",
+            "adopted": False,
+            "live": False,
+        }
 
     def score(self, record: Dict[str, Any]) -> SHAREResult:
         """Score a dataset record.
 
         Args:
-            record: Dict of metadata. If no SignalMapping was provided,
-                    expects standard SHARE signal keys (has_consent, etc.)
-                    plus optional numeric fields (citation_count, download_count).
+            record: Legacy mode expects prototype metadata keys such as
+                    ``has_consent``. The 2.0 beta expects canonical S1-E5
+                    values of ``True``, ``False``, or ``None`` and may also
+                    contain reported, unscored outcome fields.
 
         Returns:
-            SHAREResult with per-bucket and total scores.
+            A legacy ``SHAREResult`` or provenance-rich
+            ``VersionedSHAREResult`` with per-bucket and total scores.
         """
+        if self._rubric_definition is not None:
+            return self._score_beta(record)
         if self.mapping:
             return self._score_with_mapping(record)
         return self._score_flat(record)
@@ -107,6 +245,51 @@ class SHAREScorer:
         return s_index
 
     # --- Internal scoring methods ---
+
+    def _score_beta(self, record: Dict[str, Any]) -> VersionedSHAREResult:
+        """Score canonical tri-state signals under the fixed beta contract."""
+        definition = self._rubric_definition
+        if definition is None:  # pragma: no cover - guarded by score()
+            raise RuntimeError("SHARE 2.0 beta rubric is not selected")
+
+        signal_states: Dict[str, Optional[bool]] = {}
+        for signal_id in definition.signal_ids:
+            value = record.get(signal_id)
+            if value is not None and not isinstance(value, bool):
+                raise TypeError(
+                    f"{signal_id} must be True, False, or None; "
+                    f"received {type(value).__name__}"
+                )
+            signal_states[signal_id] = value
+
+        bucket_scores = {
+            bucket_id: float(
+                definition.metadata.points_per_signal
+                * sum(signal_states[signal_id] is True for signal_id in signal_ids)
+            )
+            for bucket_id, signal_ids in definition.bucket_signal_ids.items()
+        }
+        total = float(sum(bucket_scores.values()))
+
+        reported_unscored: Dict[str, Any] = {}
+        for outcome in definition.reported_unscored:
+            aliases = _OUTCOME_ALIASES.get(outcome, (outcome,))
+            reported_unscored[outcome] = next(
+                (record[alias] for alias in aliases if alias in record),
+                None,
+            )
+
+        return VersionedSHAREResult(
+            S=bucket_scores["S"],
+            H=bucket_scores["H"],
+            A=bucket_scores["A"],
+            R=bucket_scores["R"],
+            E=bucket_scores["E"],
+            total=total,
+            metadata=definition.metadata,
+            signal_states=signal_states,
+            reported_unscored=reported_unscored,
+        )
 
     def _score_flat(self, record: Dict[str, Any]) -> SHAREResult:
         """Score from a flat dict with standard signal keys."""

@@ -1,16 +1,19 @@
-"""Signal definitions for the SHARE Framework.
+"""Signal definitions for the legacy SHARE prototype compatibility path.
 
 Each SHARE bucket has 5 boolean signals worth 4 points each (20 max per bucket),
 except Access (value-weighted) and Reuse (log-scaled).
+
+The versioned SHARE 2.0 beta contract is loaded from ``share.contracts`` and
+uses canonical S1-E5 tri-state inputs instead of these repository adapters.
 """
 
 from dataclasses import dataclass, field
-from typing import Any, Callable, Dict, Optional
+from typing import Any, Callable, Dict
 
 
 @dataclass
 class SignalMapping:
-    """Maps repository-specific metadata fields to SHARE signals.
+    """Maps repository metadata fields to legacy prototype signals.
 
     Each mapping is a dict of signal_name -> callable that takes a record dict
     and returns a boolean (or numeric for reuse/access).

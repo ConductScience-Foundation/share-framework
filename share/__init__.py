@@ -1,7 +1,25 @@
 """SHARE Framework — A universal metric for scientific data sharing quality."""
 
-from .scorer import SHAREScorer, SHAREResult
+from .rubrics import (
+    BETA_RUBRIC_VERSION,
+    LEGACY_RUBRIC_VERSION,
+    ContractIntegrityError,
+    RubricMetadata,
+    available_rubrics,
+)
+from .scorer import SHAREScorer, SHAREResult, VersionedSHAREResult
 from .signals import SignalMapping
+from .version import __version__
 
-__version__ = "0.1.0"
-__all__ = ["SHAREScorer", "SHAREResult", "SignalMapping"]
+__all__ = [
+    "BETA_RUBRIC_VERSION",
+    "LEGACY_RUBRIC_VERSION",
+    "ContractIntegrityError",
+    "RubricMetadata",
+    "SHAREScorer",
+    "SHAREResult",
+    "SignalMapping",
+    "VersionedSHAREResult",
+    "__version__",
+    "available_rubrics",
+]
