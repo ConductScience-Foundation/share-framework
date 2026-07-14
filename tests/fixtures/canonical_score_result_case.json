@@ -45,7 +45,7 @@
   },
   "expected": {
     "share_score": 8.0,
-    "semantic_result_sha256": "311b25e0e4fe39603c58a2c4e113bf6b821e24d0776c766d0dcb70e85acc9e9b",
+    "semantic_result_sha256": "1827c90ed51c03e592cbc62c291742d05f096af87e22e7a449e82fc9efdbf9db",
     "state_counts": {
       "present": 2,
       "absent": 1,

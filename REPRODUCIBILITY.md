@@ -31,7 +31,7 @@ evidence; the JSON file itself was not present at candidate head `f72f781`.
 | Semantic contract SHA-256 | `f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8` |
 | Evaluation signal-ID SHA-256 | `2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012` |
 | Result contract | `1.0.0` |
-| Result-schema SHA-256 | `28ee2ed0330184a49c3b42d3711725869da8397a6229e42973f46834029dd06e` |
+| Result-schema SHA-256 | `15511852313787f6015fecdcc2a009353d9ce4015cb794d3b631595367a78b3e` |
 
 Candidate source branch:
 <https://github.com/ShuhanCS/sharescore/tree/codex/share2-founding-validation>

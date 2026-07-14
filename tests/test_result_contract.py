@@ -24,7 +24,7 @@ from share.rubrics import load_beta_rubric
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_PATH = ROOT / "tests" / "fixtures" / "canonical_score_result_case.json"
-FIXTURE_SHA256 = "d3ccb90cc152a8aeacba4858f396f4e6dbb142ae9c40cf16b8c932491ed1021a"
+FIXTURE_SHA256 = "cf5493109c1f80060b49e74fb90404b478468a689df04c00c32120a75d94917b"
 
 
 def _fixture() -> dict:

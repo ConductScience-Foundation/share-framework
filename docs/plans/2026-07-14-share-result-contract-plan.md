@@ -64,7 +64,7 @@ Implemented package `0.3.0` with result contract `1.0.0` while preserving rubric
 - the JSON Schema passed Draft 2020-12 schema validation and validated a live
   scorer result;
 - the cross-repository fixture produced normalized semantic-result SHA-256
-  `311b25e0e4fe39603c58a2c4e113bf6b821e24d0776c766d0dcb70e85acc9e9b`;
+  `1827c90ed51c03e592cbc62c291742d05f096af87e22e7a449e82fc9efdbf9db`;
 - the `0.3.0` wheel built successfully, contained both bundled contract files,
   installed in isolation, and reproduced candidate scoring;
 - the rubric manifest remained at SHA-256

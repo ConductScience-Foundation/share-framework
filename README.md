@@ -194,7 +194,7 @@ set, scoring math, and non-adoption status before a record can be scored.
 
 - Package version: `0.3.0`
 - Result contract: `1.0.0`
-- Result-schema SHA-256: `28ee2ed0330184a49c3b42d3711725869da8397a6229e42973f46834029dd06e`
+- Result-schema SHA-256: `15511852313787f6015fecdcc2a009353d9ce4015cb794d3b631595367a78b3e`
 - Rubric version: `2.0.0-beta.1`
 - Prose specification: `2.0.3`
 - Validation suite: `2.8.0`
