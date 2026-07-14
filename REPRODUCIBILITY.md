@@ -11,11 +11,11 @@ by recording both the package version and rubric version; a score labeled only
 | Legacy prototype | `SHAREScorer()` | `legacy-prototype-0.1.0` | Existing integrations and historical production comparisons |
 | SHARE 2.0 beta | `SHAREScorer(rubric="2.0.0-beta.1")` | Validated candidate; not adopted; not live | Evaluation and integration testing |
 
-The 2.0 candidate does not replace the default scorer in package `0.2.0`.
+The 2.0 candidate does not replace the default scorer in package `0.3.0`.
 
 ## SHARE 2.0 beta contract
 
-Package `0.2.0` vendors the exact machine-readable contract produced for this
+Package `0.3.0` vendors the exact machine-readable contract produced for this
 ecosystem synchronization at
 `share/contracts/share-rubric-2.0.0-beta.1.json` and checks it every time the
 rubric is first loaded. The manifest encodes the candidate frozen by the cited
@@ -30,6 +30,8 @@ evidence; the JSON file itself was not present at candidate head `f72f781`.
 | Contract file SHA-256 | `18a10ca798eacf502519933a08c68ab35457e301580b855471862816c47f638b` |
 | Semantic contract SHA-256 | `f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8` |
 | Evaluation signal-ID SHA-256 | `2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012` |
+| Result contract | `1.0.0` |
+| Result-schema SHA-256 | `28ee2ed0330184a49c3b42d3711725869da8397a6229e42973f46834029dd06e` |
 
 Candidate source branch:
 <https://github.com/ShuhanCS/sharescore/tree/codex/share2-founding-validation>
@@ -52,9 +54,13 @@ The tests verify:
 - the pinned file and semantic SHA-256 values;
 - the exact set of 25 canonical S1-E5 IDs;
 - five signals per bucket and four points per signal;
-- fixed-denominator behavior for `False`, `None`, and missing values;
+- fixed-denominator behavior for all six terminal signal states;
+- boolean compatibility, explicit `null` as `not_evaluable`, and omitted
+  signals as `source_missing`;
 - explicit opt-in and unchanged no-argument legacy behavior;
 - complete exclusion of reported outcomes from candidate score math;
+- strict unknown-field, evidence-receipt, and outcome-alias validation;
+- canonical result construction and tamper detection;
 - package, rubric, prose, and validation version synchronization.
 
 ## Candidate evidence and its limits
@@ -112,7 +118,11 @@ that rubric; they are not automatically evidence for the 2.0 candidate.
 ## Result provenance
 
 Persist `VersionedSHAREResult.as_dict()` with any candidate score. It includes
-the package, manifest, rubric, prose, validation, status, source, evidence, and
-fingerprint fields alongside all input signal states and reported unscored
-outcomes. That record is sufficient to identify the exact score definition even
-after later package or rubric releases.
+result-contract, producer, manifest, rubric, prose, validation, status, and
+fingerprint identity alongside record identity, all 25 terminal states,
+per-signal evidence receipts, fixed score math, per-bucket state counts, and
+normalized unscored outcomes. The bundled
+`share/contracts/share-score-result-1.0.0.json` schema and runtime validator
+fail closed on unknown fields and inconsistent score math. That record is
+sufficient to identify the exact score definition even after later package or
+rubric releases.

@@ -84,8 +84,8 @@ def test_beta_treats_false_none_and_missing_as_zero_without_reweighting():
         0.0,
     )
     assert result.total == 8.0
-    assert result.signal_states["S3"] is None
-    assert result.signal_states["E5"] is None
+    assert result.signal_states["S3"] == "not_evaluable"
+    assert result.signal_states["E5"] == "source_missing"
     assert result.metadata.denominator == 25
 
 
@@ -125,16 +125,17 @@ def test_beta_result_exposes_status_versions_and_fingerprints():
     assert result.evaluation_signal_id_fingerprint == (
         "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012"
     )
-    assert payload["metadata"]["rubric_version"] == BETA_RUBRIC_VERSION
+    assert payload["rubric"]["version"] == BETA_RUBRIC_VERSION
+    assert payload["result_contract"]["version"] == "1.0.0"
 
-    payload["metadata"]["evidence"]["portability"]["status"] = "CHANGED"
+    payload["rubric"]["status"] = "CHANGED"
     assert result.metadata.evidence["portability"]["status"] == "PASS"
 
 
 def test_beta_rejects_non_tri_state_values_and_legacy_mapping():
     scorer = SHAREScorer(rubric=BETA_RUBRIC_VERSION)
 
-    with pytest.raises(TypeError, match="S1 must be True, False, or None"):
+    with pytest.raises(ValueError, match="S1 must be"):
         scorer.score({"S1": 1})
     with pytest.raises(ValueError, match="canonical signal IDs"):
         SHAREScorer(SignalMapping(), rubric=BETA_RUBRIC_VERSION)

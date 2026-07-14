@@ -57,7 +57,7 @@ def test_package_and_contract_versions_are_synchronized():
     assert project_version is not None
 
     metadata = load_beta_rubric().metadata
-    assert project_version.group(1) == share.__version__ == "0.2.0"
+    assert project_version.group(1) == share.__version__ == "0.3.0"
     assert metadata.package_version == share.__version__
     assert metadata.rubric_version == BETA_RUBRIC_VERSION
     assert metadata.prose_specification_version == "2.0.3"

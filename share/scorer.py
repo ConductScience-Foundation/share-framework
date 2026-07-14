@@ -10,8 +10,17 @@ Legacy prototype scoring formula (the no-argument compatibility path):
 """
 
 import math
+from copy import deepcopy
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Tuple
+from functools import lru_cache
+from importlib import resources
+from typing import Any, Dict, List, Optional
+
+from .result_contract import (
+    RESULT_CONTRACT_FILENAME,
+    build_canonical_result,
+    verify_result_contract_schema,
+)
 
 from .rubrics import (
     BETA_RUBRIC_VERSION,
@@ -32,13 +41,14 @@ from .signals import (
 from .version import __version__
 
 
-_OUTCOME_ALIASES: Dict[str, Tuple[str, ...]] = {
-    "views": ("views", "view_count"),
-    "downloads": ("downloads", "download_count"),
-    "citations": ("citations", "citation_count"),
-    "derivatives": ("derivatives", "derivative_count", "derived_count"),
-    "mentions": ("mentions", "mention_count"),
-}
+@lru_cache(maxsize=1)
+def _load_result_contract_schema() -> Dict[str, Any]:
+    raw = (
+        resources.files("share.contracts")
+        .joinpath(RESULT_CONTRACT_FILENAME)
+        .read_bytes()
+    )
+    return verify_result_contract_schema(raw)
 
 
 @dataclass
@@ -64,8 +74,12 @@ class SHAREResult:
 
     def as_dict(self) -> Dict[str, float]:
         return {
-            "S": self.S, "H": self.H, "A": self.A,
-            "R": self.R, "E": self.E, "total": self.total,
+            "S": self.S,
+            "H": self.H,
+            "A": self.A,
+            "R": self.R,
+            "E": self.E,
+            "total": self.total,
         }
 
     @property
@@ -91,8 +105,10 @@ class VersionedSHAREResult(SHAREResult):
     """A score with the full provenance of an explicit rubric contract."""
 
     metadata: RubricMetadata
-    signal_states: Dict[str, Optional[bool]]
-    reported_unscored: Dict[str, Any]
+    signal_states: Dict[str, str]
+    signal_evidence: Dict[str, List[Dict[str, Any]]]
+    reported_unscored: Dict[str, Optional[int]]
+    canonical_result: Dict[str, Any]
 
     def __repr__(self) -> str:
         return (
@@ -102,17 +118,12 @@ class VersionedSHAREResult(SHAREResult):
         )
 
     def as_dict(self) -> Dict[str, Any]:
-        return {
-            "S": self.S,
-            "H": self.H,
-            "A": self.A,
-            "R": self.R,
-            "E": self.E,
-            "total": self.total,
-            "metadata": self.metadata.as_dict(),
-            "signal_states": dict(self.signal_states),
-            "reported_unscored": dict(self.reported_unscored),
-        }
+        """Return a detached canonical SHARE score-result document."""
+        return deepcopy(self.canonical_result)
+
+    @property
+    def result_contract_version(self) -> str:
+        return self.canonical_result["result_contract"]["version"]
 
     @property
     def package_version(self) -> str:
@@ -168,9 +179,7 @@ class SHAREScorer:
         *,
         rubric: Optional[str] = None,
     ):
-        selected_rubric = (
-            LEGACY_RUBRIC_VERSION if rubric is None else rubric
-        )
+        selected_rubric = LEGACY_RUBRIC_VERSION if rubric is None else rubric
         if selected_rubric not in available_rubrics():
             choices = ", ".join(repr(value) for value in available_rubrics())
             raise ValueError(
@@ -184,9 +193,7 @@ class SHAREScorer:
         self.mapping = mapping
         self.rubric = selected_rubric
         self._rubric_definition: Optional[RubricDefinition] = (
-            load_beta_rubric()
-            if selected_rubric == BETA_RUBRIC_VERSION
-            else None
+            load_beta_rubric() if selected_rubric == BETA_RUBRIC_VERSION else None
         )
 
     @property
@@ -208,8 +215,9 @@ class SHAREScorer:
         Args:
             record: Legacy mode expects prototype metadata keys such as
                     ``has_consent``. The 2.0 beta expects canonical S1-E5
-                    values of ``True``, ``False``, or ``None`` and may also
-                    contain reported, unscored outcome fields.
+                    values, explicit terminal-state strings, or structured
+                    decisions with evidence receipts. It may also use the
+                    strict record envelope and reported outcome fields.
 
         Returns:
             A legacy ``SHAREResult`` or provenance-rich
@@ -247,37 +255,31 @@ class SHAREScorer:
     # --- Internal scoring methods ---
 
     def _score_beta(self, record: Dict[str, Any]) -> VersionedSHAREResult:
-        """Score canonical tri-state signals under the fixed beta contract."""
+        """Score canonical terminal states under the fixed beta contract."""
         definition = self._rubric_definition
         if definition is None:  # pragma: no cover - guarded by score()
             raise RuntimeError("SHARE 2.0 beta rubric is not selected")
 
-        signal_states: Dict[str, Optional[bool]] = {}
-        for signal_id in definition.signal_ids:
-            value = record.get(signal_id)
-            if value is not None and not isinstance(value, bool):
-                raise TypeError(
-                    f"{signal_id} must be True, False, or None; "
-                    f"received {type(value).__name__}"
-                )
-            signal_states[signal_id] = value
-
+        _load_result_contract_schema()
+        canonical_result = build_canonical_result(
+            record,
+            manifest=definition.manifest,
+            producer_name="share-framework",
+            producer_version=__version__,
+        )
+        per_bucket = canonical_result["scoring"]["per_bucket"]
         bucket_scores = {
-            bucket_id: float(
-                definition.metadata.points_per_signal
-                * sum(signal_states[signal_id] is True for signal_id in signal_ids)
-            )
-            for bucket_id, signal_ids in definition.bucket_signal_ids.items()
+            bucket_id: float(per_bucket[bucket_id]["score"]) for bucket_id in "SHARE"
         }
-        total = float(sum(bucket_scores.values()))
-
-        reported_unscored: Dict[str, Any] = {}
-        for outcome in definition.reported_unscored:
-            aliases = _OUTCOME_ALIASES.get(outcome, (outcome,))
-            reported_unscored[outcome] = next(
-                (record[alias] for alias in aliases if alias in record),
-                None,
-            )
+        total = float(canonical_result["scoring"]["share_score"])
+        signal_states = {
+            signal["id"]: signal["state"] for signal in canonical_result["signals"]
+        }
+        signal_evidence = {
+            signal["id"]: deepcopy(signal["evidence"])
+            for signal in canonical_result["signals"]
+        }
+        reported_unscored = dict(canonical_result["reported_unscored"])
 
         return VersionedSHAREResult(
             S=bucket_scores["S"],
@@ -288,7 +290,9 @@ class SHAREScorer:
             total=total,
             metadata=definition.metadata,
             signal_states=signal_states,
+            signal_evidence=signal_evidence,
             reported_unscored=reported_unscored,
+            canonical_result=canonical_result,
         )
 
     def _score_flat(self, record: Dict[str, Any]) -> SHAREResult:
@@ -306,11 +310,15 @@ class SHAREScorer:
         m = self.mapping
 
         # Stewardship
-        s_signals = [fn(record) for fn in m.stewardship.values()] if m.stewardship else []
+        s_signals = (
+            [fn(record) for fn in m.stewardship.values()] if m.stewardship else []
+        )
         S = 4 * sum(bool(s) for s in s_signals)
 
         # Harmonization
-        h_signals = [fn(record) for fn in m.harmonization.values()] if m.harmonization else []
+        h_signals = (
+            [fn(record) for fn in m.harmonization.values()] if m.harmonization else []
+        )
         H = 4 * sum(bool(s) for s in h_signals)
 
         # Access — mapping functions should return booleans for standard access signals
@@ -366,6 +374,7 @@ class SHAREScorer:
         """Log-scale reuse count to 0-20 range."""
         if count <= 0:
             return 0.0
-        return min(20.0, round(
-            20.0 * math.log10(count + 1) / math.log10(cls.REUSE_LOG_BASE), 1
-        ))
+        return min(
+            20.0,
+            round(20.0 * math.log10(count + 1) / math.log10(cls.REUSE_LOG_BASE), 1),
+        )

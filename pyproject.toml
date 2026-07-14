@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "share-framework"
-version = "0.2.0"
+version = "0.3.0"
 description = "SHARE Framework: A universal metric for scientific data sharing quality"
 readme = "README.md"
 license = {text = "Apache-2.0"}

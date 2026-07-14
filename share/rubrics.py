@@ -71,6 +71,7 @@ class RubricDefinition:
     """Verified scoring structure derived from a bundled contract."""
 
     metadata: RubricMetadata
+    manifest: Mapping[str, Any]
     bucket_signal_ids: Mapping[str, Tuple[str, ...]]
     signal_ids: Tuple[str, ...]
     reported_unscored: Tuple[str, ...]
@@ -214,6 +215,7 @@ def load_beta_rubric() -> RubricDefinition:
     )
     return RubricDefinition(
         metadata=metadata,
+        manifest=_freeze_json(manifest),
         bucket_signal_ids=MappingProxyType(bucket_signal_ids),
         signal_ids=signal_ids,
         reported_unscored=tuple(contract.get("reported_unscored") or ()),
