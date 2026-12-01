@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 350" width="1160" height="350" role="img" aria-label="SHARE 2.0 Architecture: 25 Signals, 6 Terminal States, Canonical SHA-256 Result Contract">
+  <rect width="1160" height="350" rx="14" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
+  <text x="32" y="38" font-family="Inter, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">SHARE 2.0 Scoring Architecture (Fixed 25-Signal Denominator)</text>
+  <text x="32" y="58" font-family="ui-monospace, monospace" font-size="11.5" fill="#94A3B8">Only `present` earns 4 points. Unsupported, absent, not_evaluable, source_missing, and failed earn 0 without reweighting.</text>
+
+  <!-- 5 Bucket Columns -->
+  <g transform="translate(32, 82)">
+    <rect x="0" y="0" width="206" height="172" rx="10" fill="#1E293B" stroke="#2563EB" stroke-width="1.4"/>
+    <text x="16" y="26" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#93C5FD">S · Stewardship (20)</text>
+    <text x="16" y="50" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">S1 Geographic context</text>
+    <text x="16" y="72" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">S2 Temporal context</text>
+    <text x="16" y="94" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">S3 Contributor roles</text>
+    <text x="16" y="116" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">S4 Subject class</text>
+    <text x="16" y="138" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">S5 Ethics transparency</text>
+    <text x="16" y="160" font-family="ui-monospace, monospace" font-size="10" fill="#94A3B8">5 signals x 4 pts</text>
+
+    <rect x="222" y="0" width="206" height="172" rx="10" fill="#1E293B" stroke="#0EA5E9" stroke-width="1.4"/>
+    <text x="238" y="26" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#7DD3FC">H · Harmonization (20)</text>
+    <text x="238" y="50" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">H1 Methods</text>
+    <text x="238" y="72" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">H2 Contributor PID</text>
+    <text x="238" y="94" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">H3 Organization PID</text>
+    <text x="238" y="116" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">H4 References</text>
+    <text x="238" y="138" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">H5 Description quality</text>
+    <text x="238" y="160" font-family="ui-monospace, monospace" font-size="10" fill="#94A3B8">5 signals x 4 pts</text>
+
+    <rect x="444" y="0" width="206" height="172" rx="10" fill="#1E293B" stroke="#10B981" stroke-width="1.4"/>
+    <text x="460" y="26" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#6EE7B7">A · Access (20)</text>
+    <text x="460" y="50" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">A1 Access status</text>
+    <text x="460" y="72" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">A2 License clarity</text>
+    <text x="460" y="94" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">A3 Permissiveness</text>
+    <text x="460" y="116" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">A4 No embargo</text>
+    <text x="460" y="138" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">A5 Format openness</text>
+    <text x="460" y="160" font-family="ui-monospace, monospace" font-size="10" fill="#94A3B8">5 signals x 4 pts</text>
+
+    <rect x="666" y="0" width="206" height="172" rx="10" fill="#1E293B" stroke="#F59E0B" stroke-width="1.4"/>
+    <text x="682" y="26" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#FCD34D">R · Reusability (20)</text>
+    <text x="682" y="50" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">R1 Documentation file</text>
+    <text x="682" y="72" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">R2 Analysis code</text>
+    <text x="682" y="94" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">R3 Package manifest</text>
+    <text x="682" y="116" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">R4 Transparent pack</text>
+    <text x="682" y="138" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">R5 Clean filenames</text>
+    <text x="682" y="160" font-family="ui-monospace, monospace" font-size="10" fill="#94A3B8">Deposit-time only</text>
+
+    <rect x="888" y="0" width="208" height="172" rx="10" fill="#1E293B" stroke="#8B5CF6" stroke-width="1.4"/>
+    <text x="904" y="26" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#C4B5FD">E · Engagement (20)</text>
+    <text x="904" y="50" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">E1 Related publication</text>
+    <text x="904" y="72" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">E2 Related data/code</text>
+    <text x="904" y="94" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">E3 Funding metadata</text>
+    <text x="904" y="116" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">E4 Version tracking</text>
+    <text x="904" y="138" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">E5 Community standards</text>
+    <text x="904" y="160" font-family="ui-monospace, monospace" font-size="10" fill="#94A3B8">5 signals x 4 pts</text>
+  </g>
+
+  <!-- Bottom Guardrail bar -->
+  <rect x="32" y="274" width="536" height="52" rx="8" fill="#162032" stroke="#334155"/>
+  <text x="48" y="296" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#34D399">OUTCOME ISOLATION (REPORTED, NEVER SCORED)</text>
+  <text x="48" y="314" font-family="Inter, sans-serif" font-size="12" fill="#CBD5E1">views, downloads, citations, derivatives, mentions -> reported_unscored only</text>
+
+  <rect x="592" y="274" width="536" height="52" rx="8" fill="#162032" stroke="#334155"/>
+  <text x="608" y="296" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#F8D458">S-INDEX (RESEARCHER / PORTFOLIO METRIC)</text>
+  <text x="608" y="314" font-family="Inter, sans-serif" font-size="12" fill="#CBD5E1">S-Index = k when a researcher has k datasets each with SHARE score &gt;= k</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="SHARE Framework — Universal Open Metric for Scientific Data Sharing Quality (0-100)">
+  <defs>
+    <linearGradient id="sf-bg-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <pattern id="sf-grid-l" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E42A8" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" rx="16" fill="url(#sf-bg-l)" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect width="1200" height="320" rx="16" fill="url(#sf-grid-l)"/>
+  <rect x="0" y="0" width="1200" height="5" rx="2" fill="#1E42A8"/>
+
+  <!-- Eyebrow -->
+  <rect x="64" y="48" width="232" height="28" rx="14" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="180" y="66" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#1E42A8">SHARE FRAMEWORK v0.3.0</text>
+  <rect x="308" y="48" width="152" height="28" rx="14" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="384" y="66" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#334155">APACHE-2.0</text>
+
+  <!-- Title -->
+  <text x="64" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="42" font-weight="800" letter-spacing="-0.8" fill="#0F172A">SHARE Framework</text>
+  <text x="64" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="18.5" fill="#334155">Open 0-100 measure of scientific data sharing quality &amp; S-Index.</text>
+  <text x="64" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="18.5" fill="#334155">25 deposit-time signals, 6 terminal states, SHA-256 verified contracts.</text>
+
+  <!-- Footer stats -->
+  <g transform="translate(64, 236)">
+    <rect x="0" y="0" width="156" height="32" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="78" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#1E42A8">5 buckets x 20pt</text>
+    <rect x="168" y="0" width="158" height="32" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="247" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#065F46">25 signals x 4pt</text>
+    <rect x="338" y="0" width="170" height="32" rx="8" fill="#FEF9E7" stroke="#E5C85C"/>
+    <text x="423" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#78350F">sharescore.org</text>
+  </g>
+
+  <!-- Right S-H-A-R-E stack -->
+  <g transform="translate(790, 44)">
+    <rect x="0" y="0" width="350" height="232" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="22" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#1E42A8">DEPOSIT-TIME QUALITY BUCKETS</text>
+    <g transform="translate(22, 46)">
+      <rect x="0" y="0" width="28" height="26" rx="6" fill="#1E42A8"/><text x="14" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">S</text>
+      <text x="40" y="18" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Stewardship</text>
+      <text x="304" y="18" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#1E42A8">20 pts</text>
+
+      <rect x="0" y="35" width="28" height="26" rx="6" fill="#0284C7"/><text x="14" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">H</text>
+      <text x="40" y="53" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Harmonization</text>
+      <text x="304" y="53" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#0369A1">20 pts</text>
+
+      <rect x="0" y="70" width="28" height="26" rx="6" fill="#059669"/><text x="14" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">A</text>
+      <text x="40" y="88" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Access</text>
+      <text x="304" y="88" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#047857">20 pts</text>
+
+      <rect x="0" y="105" width="28" height="26" rx="6" fill="#D97706"/><text x="14" y="123" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">R</text>
+      <text x="40" y="123" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Reusability</text>
+      <text x="304" y="123" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#B45309">20 pts</text>
+
+      <rect x="0" y="140" width="28" height="26" rx="6" fill="#7C3AED"/><text x="14" y="158" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">E</text>
+      <text x="40" y="158" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Engagement</text>
+      <text x="304" y="158" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#6D28D9">20 pts</text>
+    </g>
+  </g>
+</svg>

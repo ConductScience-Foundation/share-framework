@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use the SHARE Framework or S-Index in your research or repository infrastructure, please cite this software."
+title: "SHARE Framework: A Universal Open Metric for Scientific Data Sharing Quality (0-100)"
+type: software
+version: 0.3.0
+date-released: 2026-07-17
+license: Apache-2.0
+repository-code: "https://github.com/ConductScience-Foundation/share-framework"
+url: "https://sharescore.org"
+keywords:
+  - open-science
+  - fair-data
+  - data-sharing
+  - share-score
+  - s-index
+  - research-data-management
+  - reproducibility
+authors:
+  - given-names: Shuhan
+    family-names: He
+    affiliation: "ConductScience Foundation"
+    orcid: "https://orcid.org/0000-0002-9902-5077"
+  - given-names: Yijian Henry
+    family-names: He
+    affiliation: "ConductScience"
+  - given-names: Louise
+    family-names: Corscadden
+    affiliation: "ConductScience"
+  - name: "ConductScience Foundation"
+    website: "https://conductsciencefoundation.org"
