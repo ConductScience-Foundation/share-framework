@@ -31,5 +31,8 @@ Documentation = "https://github.com/ConductScience-Foundation/share-framework#re
 Repository = "https://github.com/ConductScience-Foundation/share-framework"
 Issues = "https://github.com/ConductScience-Foundation/share-framework/issues"
 
+[tool.setuptools.packages.find]
+include = ["share*"]
+
 [tool.setuptools.package-data]
 share = ["contracts/*.json"]
