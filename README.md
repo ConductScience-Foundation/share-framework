@@ -1,14 +1,14 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-    <img alt="SHARE Framework — Universal Open Metric for Scientific Data Sharing Quality (0-100)" src="assets/banner-light.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/share-framework/main/assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/share-framework/main/assets/banner-light.svg">
+    <img alt="SHARE Framework — Universal Open Metric for Scientific Data Sharing Quality (0-100)" src="https://raw.githubusercontent.com/ConductScience-Foundation/share-framework/main/assets/banner-light.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <a href="https://github.com/ConductScience-Foundation/share-framework/actions/workflows/ci.yml"><img alt="CI Status" src="https://github.com/ConductScience-Foundation/share-framework/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Version 0.3.0" src="https://img.shields.io/badge/version-0.3.0-1E42A8?labelColor=0F172A">
+  <a href="https://pypi.org/project/share-framework/"><img alt="PyPI" src="https://img.shields.io/pypi/v/share-framework?color=1E42A8&labelColor=0F172A"></a>
   <img alt="Rubric 2.0.0-beta.1" src="https://img.shields.io/badge/rubric-2.0.0--beta.1-059669?labelColor=0F172A">
   <img alt="Result Contract 1.0.0" src="https://img.shields.io/badge/result%20contract-1.0.0-D97706?labelColor=0F172A">
   <img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-0F172A?labelColor=0F172A">
@@ -41,9 +41,9 @@ Package, rubric, prose-specification, and validation-suite versions are reported
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/share-rubric-diagram-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/share-rubric-diagram-light.svg">
-    <img alt="SHARE 2.0 Scoring Architecture: 25 Signals Across 5 Buckets" src="assets/share-rubric-diagram-light.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/share-framework/main/assets/share-rubric-diagram-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ConductScience-Foundation/share-framework/main/assets/share-rubric-diagram-light.svg">
+    <img alt="SHARE 2.0 Scoring Architecture: 25 Signals Across 5 Buckets" src="https://raw.githubusercontent.com/ConductScience-Foundation/share-framework/main/assets/share-rubric-diagram-light.svg" width="100%">
   </picture>
 </p>
 
@@ -54,8 +54,8 @@ Package, rubric, prose-specification, and validation-suite versions are reported
 | Component | Repository / URL | Role |
 | --- | --- | --- |
 | **SHARE Framework (this repo)** | https://github.com/ConductScience-Foundation/share-framework | Core Python scorer (`0.3.0`), canonical result schema (`1.0.0`), and S-Index computation |
-| **SHARE Implementation** | https://github.com/ConductScience-Foundation/share-implementation | Streaming production-snapshot scoring runner, adapters, and validation suite (`0.4.0`, 223 tests) |
-| **SHARE Pledges** | https://github.com/ConductScience-Foundation/share-pledges | Open capability registry for 11 major scientific repositories (`0.6.0`, CC0 pledges) |
+| **SHARE Implementation** | https://github.com/ConductScience-Foundation/share-implementation | Streaming production-snapshot scoring runner, adapters, and validation suite (`0.5.0`, 229 tests) |
+| **SHARE Pledges** | https://github.com/ConductScience-Foundation/share-pledges | Open capability registry for 11 major scientific repositories (`0.7.0`, CC0 pledges) |
 | **ShareScore Live Platform** | https://sharescore.org | Public dataset scores, researcher S-Index profiles, and repository comparisons |
 | **ShareScore Public API** | https://api.sharescore.org/docs | Programmatic API for live scored records |
 
@@ -102,7 +102,13 @@ Aliases normalize to the canonical name. Supplying aliases for the same outcome 
 
 ## Quickstart
 
-### Install from Source
+### Install
+
+```bash
+pip install share-framework
+```
+
+Or install from source for development:
 
 ```bash
 git clone https://github.com/ConductScience-Foundation/share-framework.git
